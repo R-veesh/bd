@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import confetti from "canvas-confetti";
 import {
   Sparkles,
@@ -15,41 +15,23 @@ import {
   MEMORIES,
   WISH_CARDS,
 } from "./data/birthdayData";
-
-// Simple Web Audio Happy Birthday melody (no external MP3 needed)
-function playBirthdayChime() {
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if (!AudioCtx) return;
-  const ctx = new AudioCtx();
-  const notes = [
-    { freq: 261.63, dur: 0.25 }, // C4
-    { freq: 261.63, dur: 0.25 }, // C4
-    { freq: 293.66, dur: 0.45 }, // D4
-    { freq: 261.63, dur: 0.45 }, // C4
-    { freq: 349.23, dur: 0.45 }, // F4
-    { freq: 329.63, dur: 0.8 },  // E4
-  ];
-
-  let time = ctx.currentTime + 0.05;
-  notes.forEach(({ freq, dur }) => {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(freq, time);
-    gain.gain.setValueAtTime(0.14, time);
-    gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(time);
-    osc.stop(time + dur);
-    time += dur + 0.04;
-  });
-}
+import myWishAudio from "./assets/my wish.mp3";
 
 export default function App() {
   const [candlesLit, setCandlesLit] = useState(true);
   const [selectedMemory, setSelectedMemory] = useState(null);
-  const [soundPlayed, setSoundPlayed] = useState(false);
+  const [isPlayingWish, setIsPlayingWish] = useState(false);
+  const audioRef = useRef(null);
+
+  useEffect(() => {
+    const audio = new Audio(myWishAudio);
+    audio.onended = () => setIsPlayingWish(false);
+    audioRef.current = audio;
+    return () => {
+      audio.pause();
+      audio.src = "";
+    };
+  }, []);
 
   const fireConfetti = useCallback(() => {
     confetti({
@@ -81,9 +63,16 @@ export default function App() {
     }
   };
 
-  const handleToggleChime = () => {
-    playBirthdayChime();
-    setSoundPlayed(true);
+  const handleToggleWishAudio = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (isPlayingWish) {
+      audio.pause();
+      setIsPlayingWish(false);
+    } else {
+      audio.play().catch(() => {});
+      setIsPlayingWish(true);
+    }
   };
 
   return (
@@ -102,11 +91,11 @@ export default function App() {
           <button
             type="button"
             className="icon-btn"
-            onClick={handleToggleChime}
-            title="Play Birthday Chime"
+            onClick={handleToggleWishAudio}
+            title="Play Raveesha's Voice Wish"
           >
-            {soundPlayed ? <Volume2 size={16} /> : <VolumeX size={16} />}
-            <span>Play Chime</span>
+            {isPlayingWish ? <Volume2 size={16} /> : <VolumeX size={16} />}
+            <span>{isPlayingWish ? "Pause Raveesha's Wish" : "Play Raveesha's Wish"}</span>
           </button>
         </header>
 
@@ -203,7 +192,14 @@ export default function App() {
                 onClick={() => setSelectedMemory(item)}
               >
                 <div className="memory-media">
-                  {item.image ? (
+                  {item.type === "video" && item.image ? (
+                    <video
+                      src={item.image}
+                      muted
+                      playsInline
+                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    />
+                  ) : item.image ? (
                     <img src={item.image} alt={item.title} loading="lazy" />
                   ) : (
                     <div className="memory-placeholder">
@@ -303,7 +299,14 @@ export default function App() {
               <X size={18} />
             </button>
             <div className="memory-media" style={{ aspectRatio: "16/11" }}>
-              {selectedMemory.image ? (
+              {selectedMemory.type === "video" && selectedMemory.image ? (
+                <video
+                  src={selectedMemory.image}
+                  controls
+                  autoPlay
+                  style={{ width: "100%", height: "100%", objectFit: "contain", background: "#000" }}
+                />
+              ) : selectedMemory.image ? (
                 <img
                   src={selectedMemory.image}
                   alt={selectedMemory.title}

@@ -1,10 +1,12 @@
+import kavinthaImg from "../assets/memoris/kavintha.jpeg";
+import memorizImg from "../assets/memoris/memoriz.jpeg";
+import memoriz2Img from "../assets/memoris/memoriz2.jpeg";
+import memoryDayImg from "../assets/memoris/memory day.jpg";
+import futerBabyImg from "../assets/memoris/futerbabyai.jpeg";
+import herVideo from "../assets/memoris/her videos.mp4";
+
 // ============================================================================
 // BIRTHDAY CONFIGURATION FOR KAVINTHA
-// ============================================================================
-// Passe images denna puluwan widiyata me file eka hadala thiyenne:
-// 1. Oyage photos tika `public/images/` folder ekata danna (e.g., photo1.jpg, photo2.jpg).
-// 2. Pahala `MEMORIES` array eke `image` path eka `./images/photo1.jpg` widiyata wenas karanna.
-//    (GitHub Pages walata `./images/...` relative path eka hodatama wada karanawa!)
 // ============================================================================
 
 export const BIRTHDAY_PERSON = {
@@ -21,39 +23,54 @@ export const BIRTHDAY_PERSON = {
   senderName: "Raveesha",
 };
 
-// Replace `image` with `./images/your-photo.jpg` once you add photos to `public/images/`
 export const MEMORIES = [
   {
     id: 1,
-    title: "Unforgettable Smiles",
+    title: "Kavintha",
     caption: "Always bringing the best vibes wherever you go.",
-    date: "Best Moments",
-    image: null, // Example: "./images/photo1.jpg"
-    accent: "from-amber-400/30 to-rose-500/30",
+    date: "Special",
+    type: "image",
+    image: kavinthaImg,
   },
   {
     id: 2,
-    title: "Adventures Together",
-    caption: "Every trip and hangout is better with you around.",
-    date: "Good Times",
-    image: null, // Example: "./images/photo2.jpg"
-    accent: "from-violet-500/30 to-fuchsia-500/30",
+    title: "Precious Moment",
+    caption: "Every moment with you is a treasure.",
+    date: "Memories",
+    type: "image",
+    image: memorizImg,
   },
   {
     id: 3,
-    title: "Pure Joy",
-    caption: "Here is to many more laughs and late-night talks.",
-    date: "Memories",
-    image: null, // Example: "./images/photo3.jpg"
-    accent: "from-cyan-400/30 to-indigo-500/30",
+    title: "Golden Memories",
+    caption: "Here is to many more laughs and happy days.",
+    date: "Good Times",
+    type: "image",
+    image: memoriz2Img,
   },
   {
     id: 4,
-    title: "Golden Days",
-    caption: "May your year ahead be as bright as this moment.",
+    title: "Memory Day",
+    caption: "A day we will always remember.",
     date: "Celebration",
-    image: null, // Example: "./images/photo4.jpg"
-    accent: "from-emerald-400/30 to-teal-500/30",
+    type: "image",
+    image: memoryDayImg,
+  },
+  {
+    id: 5,
+    title: "Future Dreams",
+    caption: "Wishing you a bright and beautiful future ahead.",
+    date: "Dreams",
+    type: "image",
+    image: futerBabyImg,
+  },
+  {
+    id: 6,
+    title: "Special Video",
+    caption: "A special video moment just for you.",
+    date: "Video",
+    type: "video",
+    image: herVideo,
   },
 ];
 
