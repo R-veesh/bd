@@ -177,9 +177,7 @@ export default function App() {
           <div className="section-header">
             <h2 className="section-title font-display">Precious Memories</h2>
             <p className="section-desc">
-              A collection of moments worth celebrating. (Add your photos in{" "}
-              <code>public/images/</code> and update{" "}
-              <code>src/data/birthdayData.js</code>)
+              A collection of moments worth celebrating.
             </p>
           </div>
 
@@ -235,7 +233,6 @@ export default function App() {
           <div className="wishes-grid">
             {WISH_CARDS.map((wish) => (
               <div key={wish.title} className="wish-card">
-                <span className="wish-emoji">{wish.emoji}</span>
                 <h3>{wish.title}</h3>
                 <p>{wish.text}</p>
               </div>

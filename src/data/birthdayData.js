@@ -1,5 +1,4 @@
 import kavinthaImg from "../assets/memoris/kavintha.jpeg";
-import memorizImg from "../assets/memoris/memoriz.jpeg";
 import memoriz2Img from "../assets/memoris/memoriz2.jpeg";
 import memoryDayImg from "../assets/memoris/memory day.jpg";
 import futerBabyImg from "../assets/memoris/futerbabyai.jpeg";
@@ -31,14 +30,6 @@ export const MEMORIES = [
     date: "Special",
     type: "image",
     image: kavinthaImg,
-  },
-  {
-    id: 2,
-    title: "Precious Moment",
-    caption: "Every moment with you is a treasure.",
-    date: "Memories",
-    type: "image",
-    image: memorizImg,
   },
   {
     id: 3,
