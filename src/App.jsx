@@ -8,6 +8,9 @@ import {
   PartyPopper,
   Volume2,
   VolumeX,
+  Play,
+  Pause,
+  Mic,
   X,
 } from "lucide-react";
 import {
@@ -21,17 +24,37 @@ export default function App() {
   const [candlesLit, setCandlesLit] = useState(true);
   const [selectedMemory, setSelectedMemory] = useState(null);
   const [isPlayingWish, setIsPlayingWish] = useState(false);
+  const [audioProgress, setAudioProgress] = useState(0);
+  const [audioTime, setAudioTime] = useState({ current: 0, duration: 0 });
   const audioRef = useRef(null);
 
   useEffect(() => {
     const audio = new Audio(myWishAudio);
-    audio.onended = () => setIsPlayingWish(false);
+    audio.onloadedmetadata = () => {
+      setAudioTime((prev) => ({ ...prev, duration: audio.duration || 0 }));
+    };
+    audio.ontimeupdate = () => {
+      const dur = audio.duration || 1;
+      setAudioProgress((audio.currentTime / dur) * 100);
+      setAudioTime({ current: audio.currentTime, duration: audio.duration || 0 });
+    };
+    audio.onended = () => {
+      setIsPlayingWish(false);
+      setAudioProgress(0);
+    };
     audioRef.current = audio;
     return () => {
       audio.pause();
       audio.src = "";
     };
   }, []);
+
+  const formatTime = (secs) => {
+    if (!secs || Number.isNaN(secs)) return "0:00";
+    const m = Math.floor(secs / 60);
+    const s = Math.floor(secs % 60);
+    return `${m}:${s < 10 ? "0" : ""}${s}`;
+  };
 
   const fireConfetti = useCallback(() => {
     confetti({
@@ -218,6 +241,61 @@ export default function App() {
                 </div>
               </button>
             ))}
+          </div>
+        </section>
+
+        {/* Voice Note from Raveesha (below Memories) */}
+        <section className="section" style={{ paddingTop: "12px" }}>
+          <div className="voice-card">
+            <div className="voice-header">
+              <div className="voice-avatar">
+                <Mic size={20} />
+              </div>
+              <div>
+                <div className="voice-title">Voice Wish from Raveesha</div>
+                <div className="voice-subtitle">
+                  Tap play to listen to my birthday wish for you
+                </div>
+              </div>
+            </div>
+
+            <div className="voice-player">
+              <button
+                type="button"
+                className="voice-play-btn"
+                onClick={handleToggleWishAudio}
+                aria-label={isPlayingWish ? "Pause voice wish" : "Play voice wish"}
+              >
+                {isPlayingWish ? <Pause size={20} /> : <Play size={20} style={{ marginLeft: "2px" }} />}
+              </button>
+
+              <div className="voice-track-wrap">
+                <div className="voice-bars">
+                  {[35, 65, 45, 85, 55, 95, 70, 40, 80, 60, 90, 50, 75, 45, 65, 85, 55, 40, 70, 50].map(
+                    (height, idx) => {
+                      const barPct = (idx / 20) * 100;
+                      const active = barPct <= audioProgress;
+                      return (
+                        <span
+                          key={idx}
+                          className={`voice-bar ${active ? "active" : ""} ${
+                            isPlayingWish ? "playing" : ""
+                          }`}
+                          style={{
+                            height: `${height}%`,
+                            animationDelay: `${idx * 0.06}s`,
+                          }}
+                        />
+                      );
+                    }
+                  )}
+                </div>
+                <div className="voice-times">
+                  <span>{formatTime(audioTime.current)}</span>
+                  <span>{formatTime(audioTime.duration)}</span>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 

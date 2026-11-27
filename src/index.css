@@ -435,6 +435,123 @@ body {
   line-height: 1.5;
 }
 
+/* Voice Note Player */
+.voice-card {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 26px 28px;
+  border-radius: 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 16px 40px rgba(56, 32, 44, 0.07);
+}
+
+.voice-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.voice-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: var(--blush);
+  color: var(--plum);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.voice-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text-main);
+}
+
+.voice-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.voice-player {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-soft);
+}
+
+.voice-play-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 9999px;
+  border: none;
+  background: linear-gradient(135deg, var(--plum), var(--rose));
+  color: #fffdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 20px rgba(105, 54, 73, 0.22);
+}
+
+.voice-play-btn:hover {
+  transform: scale(1.06);
+}
+
+.voice-track-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.voice-bars {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.voice-bar {
+  flex: 1;
+  border-radius: 9999px;
+  background: rgba(105, 54, 73, 0.2);
+  transition: background-color 0.2s ease;
+}
+
+.voice-bar.active {
+  background: var(--rose);
+}
+
+.voice-bar.playing {
+  animation: wavePulse 0.9s ease-in-out infinite alternate;
+}
+
+.voice-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+@keyframes wavePulse {
+  0% {
+    transform: scaleY(0.7);
+  }
+  100% {
+    transform: scaleY(1.1);
+  }
+}
+
 /* Wish Cards */
 .wishes-grid {
   display: grid;
