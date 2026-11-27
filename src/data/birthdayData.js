@@ -18,7 +18,7 @@ export const BIRTHDAY_PERSON = {
     "May this new chapter bring you endless opportunities, good health, and dreams that turn into reality. Keep shining and being your amazing self!",
   ],
   letterSignOff: "With warmest wishes,",
-  senderName: "Your Friends & Family",
+  senderName: "Raveesha",
 };
 
 // Replace `image` with `./images/your-photo.jpg` once you add photos to `public/images/`

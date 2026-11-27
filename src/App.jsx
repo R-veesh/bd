@@ -276,8 +276,8 @@ export default function App() {
               gap: "6px",
             }}
           >
-            Made with <Heart size={15} color="#ff5e8a" fill="#ff5e8a" /> for{" "}
-            {BIRTHDAY_PERSON.name}
+            Sent <Heart size={15} color="#bf6b85" fill="#bf6b85" /> by{" "}
+            Raveesha
           </span>
         </footer>
       </div>
