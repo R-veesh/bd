@@ -23,10 +23,14 @@ import myWishAudio from "./assets/my wish.mp3";
 export default function App() {
   const [candlesLit, setCandlesLit] = useState(true);
   const [selectedMemory, setSelectedMemory] = useState(null);
+  const [isBgMusicPlaying, setIsBgMusicPlaying] = useState(true);
   const [isPlayingWish, setIsPlayingWish] = useState(false);
   const [audioProgress, setAudioProgress] = useState(0);
   const [audioTime, setAudioTime] = useState({ current: 0, duration: 0 });
   const audioRef = useRef(null);
+  const bgCtxRef = useRef(null);
+  const bgTimerRef = useRef(null);
+  const bgMutedRef = useRef(false);
 
   useEffect(() => {
     const audio = new Audio(myWishAudio);
@@ -86,6 +90,95 @@ export default function App() {
     }
   };
 
+  // Happy Birthday background tone loop
+  const stopBgTone = useCallback(() => {
+    if (bgTimerRef.current) {
+      clearTimeout(bgTimerRef.current);
+      bgTimerRef.current = null;
+    }
+    if (bgCtxRef.current && bgCtxRef.current.state === "running") {
+      bgCtxRef.current.suspend().catch(() => {});
+    }
+  }, []);
+
+  const startBgTone = useCallback(() => {
+    if (bgMutedRef.current) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+
+    if (!bgCtxRef.current) {
+      bgCtxRef.current = new AudioCtx();
+    }
+    const ctx = bgCtxRef.current;
+    if (ctx.state === "suspended") {
+      ctx.resume().catch(() => {});
+    }
+
+    const melody = [
+      { freq: 261.63, dur: 0.28 }, { freq: 261.63, dur: 0.28 },
+      { freq: 293.66, dur: 0.5 },  { freq: 261.63, dur: 0.5 },
+      { freq: 349.23, dur: 0.5 },  { freq: 329.63, dur: 0.9 },
+      { freq: 261.63, dur: 0.28 }, { freq: 261.63, dur: 0.28 },
+      { freq: 293.66, dur: 0.5 },  { freq: 261.63, dur: 0.5 },
+      { freq: 392.0,  dur: 0.5 },  { freq: 349.23, dur: 0.9 },
+    ];
+
+    const playLoop = () => {
+      if (bgMutedRef.current || !bgCtxRef.current) return;
+      const c = bgCtxRef.current;
+      let t = c.currentTime + 0.05;
+      melody.forEach(({ freq, dur }) => {
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.08, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(t);
+        osc.stop(t + dur);
+        t += dur + 0.05;
+      });
+      const totalMs = melody.reduce((acc, n) => acc + (n.dur + 0.05) * 1000, 0) + 800;
+      bgTimerRef.current = setTimeout(playLoop, totalMs);
+    };
+
+    if (!bgTimerRef.current) {
+      playLoop();
+    }
+  }, []);
+
+  useEffect(() => {
+    startBgTone();
+    const unlock = () => {
+      if (!bgMutedRef.current) {
+        startBgTone();
+      }
+      window.removeEventListener("pointerdown", unlock);
+    };
+    window.addEventListener("pointerdown", unlock, { once: true });
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      stopBgTone();
+      if (bgCtxRef.current) {
+        bgCtxRef.current.close().catch(() => {});
+      }
+    };
+  }, [startBgTone, stopBgTone]);
+
+  const handleToggleBgMusic = () => {
+    if (isBgMusicPlaying) {
+      bgMutedRef.current = true;
+      stopBgTone();
+      setIsBgMusicPlaying(false);
+    } else {
+      bgMutedRef.current = false;
+      startBgTone();
+      setIsBgMusicPlaying(true);
+    }
+  };
+
   const handleToggleWishAudio = () => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -114,11 +207,11 @@ export default function App() {
           <button
             type="button"
             className="icon-btn"
-            onClick={handleToggleWishAudio}
-            title="Play Raveesha's Voice Wish"
+            onClick={handleToggleBgMusic}
+            title={isBgMusicPlaying ? "Mute Birthday Tone" : "Play Birthday Tone"}
+            aria-label={isBgMusicPlaying ? "Mute Birthday Tone" : "Play Birthday Tone"}
           >
-            {isPlayingWish ? <Volume2 size={16} /> : <VolumeX size={16} />}
-            <span>{isPlayingWish ? "Pause Raveesha's Wish" : "Play Raveesha's Wish"}</span>
+            {isBgMusicPlaying ? <Volume2 size={18} /> : <VolumeX size={18} />}
           </button>
         </header>
 
