@@ -71,10 +71,33 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const loadTimer = setTimeout(() => {
-      setIsLoading(false);
+    let minTimePassed = false;
+    let pageLoaded = document.readyState === "complete";
+
+    const tryFinish = () => {
+      if (minTimePassed && pageLoaded) {
+        setIsLoading(false);
+      }
+    };
+
+    const minTimer = setTimeout(() => {
+      minTimePassed = true;
+      tryFinish();
     }, 1800);
-    return () => clearTimeout(loadTimer);
+
+    const onLoad = () => {
+      pageLoaded = true;
+      tryFinish();
+    };
+
+    if (!pageLoaded) {
+      window.addEventListener("load", onLoad, { once: true });
+    }
+
+    return () => {
+      clearTimeout(minTimer);
+      window.removeEventListener("load", onLoad);
+    };
   }, []);
 
   useEffect(() => {
@@ -215,13 +238,10 @@ export default function App() {
       {isLoading && (
         <div className="loader-screen" role="status" aria-live="polite">
           <div className="loader-card">
-            <div className="loader-icon">
-              <Sparkles size={32} />
-            </div>
             <h2 className="loader-title font-display">
               Preparing {BIRTHDAY_PERSON.name}&apos;s Surprise...
             </h2>
-            <p className="loader-subtitle">Made with love by Raveesha</p>
+            <p className="loader-subtitle">are you ready baby</p>
             <div className="loader-bar-track">
               <div className="loader-bar-fill" />
             </div>
