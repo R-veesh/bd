@@ -126,13 +126,14 @@ export default function App() {
     const playLoop = () => {
       if (bgMutedRef.current || !bgCtxRef.current) return;
       const c = bgCtxRef.current;
+      if (c.state !== "running") return;
       let t = c.currentTime + 0.05;
       melody.forEach(({ freq, dur }) => {
         const osc = c.createOscillator();
         const gain = c.createGain();
         osc.type = "triangle";
         osc.frequency.setValueAtTime(freq, t);
-        gain.gain.setValueAtTime(0.08, t);
+        gain.gain.setValueAtTime(0.22, t);
         gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
         osc.connect(gain);
         gain.connect(c.destination);
@@ -144,8 +145,17 @@ export default function App() {
       bgTimerRef.current = setTimeout(playLoop, totalMs);
     };
 
-    if (!bgTimerRef.current) {
-      playLoop();
+    if (ctx.state === "running") {
+      if (!bgTimerRef.current) playLoop();
+    } else {
+      ctx
+        .resume()
+        .then(() => {
+          if (!bgMutedRef.current && !bgTimerRef.current) {
+            playLoop();
+          }
+        })
+        .catch(() => {});
     }
   }, []);
 
