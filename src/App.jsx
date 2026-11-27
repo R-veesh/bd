@@ -56,7 +56,7 @@ export default function App() {
       particleCount: 90,
       spread: 75,
       origin: { y: 0.6 },
-      colors: ["#f5c451", "#ff5e8a", "#c4b5fd", "#38bdf8"],
+      colors: ["#bf6b85", "#f8d4df", "#ffd784", "#693649"],
     });
   }, []);
 
@@ -74,7 +74,7 @@ export default function App() {
         particleCount: 140,
         spread: 100,
         origin: { y: 0.65 },
-        colors: ["#f5c451", "#ff5e8a", "#fde68a", "#ffffff"],
+        colors: ["#bf6b85", "#f8d4df", "#ffd784", "#693649"],
       });
     } else {
       setCandlesLit(true);
