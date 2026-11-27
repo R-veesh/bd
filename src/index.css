@@ -40,6 +40,89 @@ body {
   font-family: "Dancing Script", cursive;
 }
 
+/* Loading Screen */
+.loader-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: var(--bg-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.loader-card {
+  text-align: center;
+  max-width: 380px;
+  width: 100%;
+  padding: 40px 28px;
+  border-radius: 28px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 24px 60px rgba(56, 32, 44, 0.1);
+}
+
+.loader-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 20px;
+  border-radius: 9999px;
+  background: var(--blush);
+  color: var(--plum);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulseLoader 1.4s ease-in-out infinite;
+}
+
+.loader-title {
+  margin: 0 0 8px;
+  font-size: 1.45rem;
+  color: var(--text-main);
+}
+
+.loader-subtitle {
+  margin: 0 0 24px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.loader-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(105, 54, 73, 0.12);
+  overflow: hidden;
+}
+
+.loader-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--plum), var(--rose));
+  animation: loadProgress 1.75s ease-out forwards;
+}
+
+@keyframes pulseLoader {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes loadProgress {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
 /* Ambient Background Glows */
 .page-shell {
   position: relative;

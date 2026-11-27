@@ -21,6 +21,7 @@ import {
 import myWishAudio from "./assets/my wish.mp3";
 
 export default function App() {
+  const [isLoading, setIsLoading] = useState(true);
   const [candlesLit, setCandlesLit] = useState(true);
   const [selectedMemory, setSelectedMemory] = useState(null);
   const [isBgMusicPlaying, setIsBgMusicPlaying] = useState(true);
@@ -70,11 +71,19 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const loadTimer = setTimeout(() => {
+      setIsLoading(false);
+    }, 1800);
+    return () => clearTimeout(loadTimer);
+  }, []);
+
+  useEffect(() => {
+    if (isLoading) return;
     const timer = setTimeout(() => {
       fireConfetti();
-    }, 500);
+    }, 300);
     return () => clearTimeout(timer);
-  }, [fireConfetti]);
+  }, [fireConfetti, isLoading]);
 
   const handleBlowCandles = () => {
     if (candlesLit) {
@@ -203,6 +212,22 @@ export default function App() {
 
   return (
     <div className="page-shell">
+      {isLoading && (
+        <div className="loader-screen" role="status" aria-live="polite">
+          <div className="loader-card">
+            <div className="loader-icon">
+              <Sparkles size={32} />
+            </div>
+            <h2 className="loader-title font-display">
+              Preparing {BIRTHDAY_PERSON.name}&apos;s Surprise...
+            </h2>
+            <p className="loader-subtitle">Made with love by Raveesha</p>
+            <div className="loader-bar-track">
+              <div className="loader-bar-fill" />
+            </div>
+          </div>
+        </div>
+      )}
       <div className="bg-orb bg-orb-1" />
       <div className="bg-orb bg-orb-2" />
       <div className="bg-orb bg-orb-3" />
